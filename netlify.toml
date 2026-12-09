@@ -1,0 +1,7 @@
+# Demo site (https://react-chessboard-kit.netlify.app/)
+[build]
+  command = "npm run build:demo"
+  publish = "demo-dist"
+
+[build.environment]
+  NODE_VERSION = "22"

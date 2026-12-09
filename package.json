@@ -1,60 +1,74 @@
 {
   "name": "react-chessboard-kit",
-  "private": false,
+  "version": "2.0.0",
+  "description": "Accessible React chessboard with analysis (arrows, variations, PGN), chess variants (Chess960, King of the Hill, Three-check, Antichess, Horde, Racing Kings) and local voice control. Zero runtime dependencies.",
+  "license": "MIT",
+  "author": "Erick Antillon",
   "repository": {
     "type": "git",
-    "url": "https://github.com/eAntillon/react-chessboard-kit"
+    "url": "git+https://github.com/eAntillon/react-chessboard-kit.git"
   },
   "homepage": "https://react-chessboard-kit.netlify.app/",
-  "description": "A chessboard component for React",
-  "version": "1.0.5",
+  "bugs": {
+    "url": "https://github.com/eAntillon/react-chessboard-kit/issues"
+  },
   "type": "module",
-  "main": "./dist/index.umd.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist"
   ],
-  "exports": {
-    ".": {
-      "import": "./dist/index.es.js",
-      "types": "./dist/index.d.ts"
-    },
-    "./dist/style.css": "./dist/style.css"
-  },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --p ./tsconfig-build.json && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "build": "vite build --mode lib && node scripts/post-build.mjs",
+    "build:demo": "vite build",
     "preview": "vite preview",
-    "prepublishOnly": "npm run build"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
-  "dependencies": {
-    "@dnd-kit/core": "^6.1.0",
-    "@dnd-kit/modifiers": "^7.0.0",
-    "chess.js": "^1.0.0-beta.8",
-    "classnames": "^2.5.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.14.10",
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
-    "@typescript-eslint/eslint-plugin": "^7.2.0",
-    "@typescript-eslint/parser": "^7.2.0",
-    "@vitejs/plugin-react": "^4.2.1",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.6",
-    "typescript": "^5.2.2",
-    "vite": "^5.2.0",
-    "vite-plugin-dts": "^3.9.1",
-    "vite-plugin-lib-inject-css": "^2.1.1"
-  },
-  "license": "MIT",
-  "peerDependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@eslint/js": "^9.39.5",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^7.3.0",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.1.12"
   },
   "keywords": [
     "chess",
@@ -62,9 +76,20 @@
     "react",
     "react-component",
     "react-chessboard",
-    "react-chessboard-kit"
-  ],
-  "sideEffects": [
-    "**/*.css"
+    "chess960",
+    "fischer-random",
+    "chess-variants",
+    "king-of-the-hill",
+    "three-check",
+    "antichess",
+    "horde",
+    "racing-kings",
+    "analysis-board",
+    "pgn",
+    "fen",
+    "accessibility",
+    "a11y",
+    "voice-control",
+    "speech-recognition"
   ]
 }
